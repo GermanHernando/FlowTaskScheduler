@@ -9,13 +9,10 @@ import ar.task.scheduler.enums.EstadoTarea;
 import ar.task.scheduler.exceptions.ExistingAddException;
 import ar.task.scheduler.exceptions.UnexistingRemoveException;
 import ar.task.scheduler.models.validators.TareaValidator;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 
@@ -28,9 +25,7 @@ public class Tarea extends ItemArtifact {
 	@Enumerated(EnumType.ORDINAL)
 	@Column(name = "ESTADO_ID")
 	private EstadoTarea estado;
-	@ManyToMany(cascade = CascadeType.ALL)
-	@CollectionTable(name = "USUARIOS_TAREAS", joinColumns = @JoinColumn(name = "TAREA_ID"))
-	@Column(name = "USUARIO_ID")
+	@ManyToMany(mappedBy = "tareas")
 	private List<Usuario> responsables;
 
 	Tarea() {}

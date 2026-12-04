@@ -34,6 +34,7 @@ public class TareaServiceImp extends ItemArtifactServiceImp<Tarea> implements Ta
 			throw new UserNotFoundException();
 		}
 		tarea.agregarResponsable(u);
+		u.agregarTarea(tarea);
 		repository().save(tarea);
 	}
 
@@ -45,6 +46,7 @@ public class TareaServiceImp extends ItemArtifactServiceImp<Tarea> implements Ta
 		}
 		Usuario u = usuarioRepository.findByEmail(email);
 		t.eliminarResponsable(u);
+		u.eliminarTarea(tarea);
 		repository().save(t);
 	}
 

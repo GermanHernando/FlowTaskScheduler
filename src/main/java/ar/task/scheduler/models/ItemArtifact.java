@@ -7,7 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -19,7 +19,7 @@ public abstract class ItemArtifact extends Persistible {
 	private String titulo;
 	@Column(name = "DESCRIPCION")
 	private String descripcion;
-	@OneToOne(cascade = CascadeType.PERSIST)
+	@ManyToOne(cascade = {CascadeType.MERGE,CascadeType.PERSIST})
 	@JoinColumn(name = "CATEGORIA_ID")
 	private Categoria categoria;
 

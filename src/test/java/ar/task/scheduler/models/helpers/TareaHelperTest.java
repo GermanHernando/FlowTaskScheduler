@@ -2,6 +2,7 @@ package ar.task.scheduler.models.helpers;
 
 import java.time.LocalDateTime;
 
+import ar.task.scheduler.models.Categoria;
 import ar.task.scheduler.models.Tarea;
 
 public class TareaHelperTest extends ItemArtifactHelperTest   {
@@ -12,43 +13,43 @@ public class TareaHelperTest extends ItemArtifactHelperTest   {
 	
 	//VALIDO
 	public static Tarea crearEntidadValida() {
-		return new Tarea(TITULO_VALIDO,DESCRIPCION_VALIDA,CATEGORIA_VALIDA,FECHA_VALIDA);
+		return new Tarea(TITULO_VALIDO,DESCRIPCION_VALIDA,new Categoria(CATEGORIA_VALIDA),FECHA_VALIDA);
 	}
 	
 	//INVALIDO
 	
 	// TITULO INVALIDO
 		public static Tarea crearTareaTituloVacio() {
-			return new Tarea(VARIABLE_VACIA, DESCRIPCION_VALIDA, CATEGORIA_VALIDA,FECHA_VALIDA);
+			return new Tarea(VARIABLE_VACIA, DESCRIPCION_VALIDA, new Categoria(CATEGORIA_VALIDA),FECHA_VALIDA);
 		}
 
 		public static Tarea crearTareaTituloNulo() {
-			return new Tarea(VARIABLE_NULL, DESCRIPCION_VALIDA, CATEGORIA_VALIDA,FECHA_VALIDA);
+			return new Tarea(VARIABLE_NULL, DESCRIPCION_VALIDA, new Categoria(CATEGORIA_VALIDA),FECHA_VALIDA);
 		}
 
 		public static Tarea crearTareaTituloMinCantCaracteres() {
-			return new Tarea(STRING_MIN_CANT_CARACTERES, DESCRIPCION_VALIDA, CATEGORIA_VALIDA,FECHA_VALIDA);
+			return new Tarea(STRING_MIN_CANT_CARACTERES, DESCRIPCION_VALIDA, new Categoria(CATEGORIA_VALIDA),FECHA_VALIDA);
 		}
 
 		public static Tarea crearTareaTituloMaxCantCaracteres() {
-			return new Tarea(STRING_MAX_CANT_CARACTERES, DESCRIPCION_VALIDA, CATEGORIA_VALIDA,FECHA_VALIDA);
+			return new Tarea(STRING_MAX_CANT_CARACTERES, DESCRIPCION_VALIDA, new Categoria(CATEGORIA_VALIDA),FECHA_VALIDA);
 		}
 
 		// DESCRIPCION INVALIDA
 		public static Tarea crearTareaDescripcionVacia() {
-			return new Tarea(TITULO_VALIDO, VARIABLE_VACIA, CATEGORIA_VALIDA,FECHA_VALIDA);
+			return new Tarea(TITULO_VALIDO, VARIABLE_VACIA, new Categoria(CATEGORIA_VALIDA),FECHA_VALIDA);
 		}
 
 		public static Tarea crearTareaDescripcionNula() {
-			return new Tarea(TITULO_VALIDO, VARIABLE_NULL, CATEGORIA_VALIDA,FECHA_VALIDA);
+			return new Tarea(TITULO_VALIDO, VARIABLE_NULL, new Categoria(CATEGORIA_VALIDA),FECHA_VALIDA);
 		}
 
 		public static Tarea crearTareaDescripcionMinCantCaracteres() {
-			return new Tarea(TITULO_VALIDO, STRING_MIN_CANT_CARACTERES, CATEGORIA_VALIDA,FECHA_VALIDA);
+			return new Tarea(TITULO_VALIDO, STRING_MIN_CANT_CARACTERES, new Categoria(CATEGORIA_VALIDA),FECHA_VALIDA);
 		}
 
 		public static Tarea crearTareaDescripcionMaxCantCaracteres() {
-			return new Tarea(TITULO_VALIDO, STRING_MAX_CANT_CARACTERES, CATEGORIA_VALIDA,FECHA_VALIDA);
+			return new Tarea(TITULO_VALIDO, STRING_MAX_CANT_CARACTERES, new Categoria(CATEGORIA_VALIDA),FECHA_VALIDA);
 		}
 
 		// CATEGORIA INVALIDA
@@ -74,11 +75,11 @@ public class TareaHelperTest extends ItemArtifactHelperTest   {
 	
 	//FECHA INVALIDA
 	public static Tarea crearTareaFechaNula() {
-		return new Tarea(TITULO_VALIDO,DESCRIPCION_VALIDA,CATEGORIA_VALIDA,null);
+		return new Tarea(TITULO_VALIDO,DESCRIPCION_VALIDA,new Categoria(CATEGORIA_VALIDA),null);
 	}
 	
 	public static Tarea crearTareaFechaAnterior() {
-		return new Tarea(TITULO_VALIDO,DESCRIPCION_VALIDA,CATEGORIA_VALIDA,FECHA_ANTERIOR_INVALIDA);
+		return new Tarea(TITULO_VALIDO,DESCRIPCION_VALIDA,new Categoria(CATEGORIA_VALIDA),FECHA_ANTERIOR_INVALIDA);
 	}
 	
 	

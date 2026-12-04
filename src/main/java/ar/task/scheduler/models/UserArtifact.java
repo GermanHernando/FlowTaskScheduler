@@ -37,7 +37,7 @@ public abstract class UserArtifact extends Persistible {
 	private String apellido;
 	@Enumerated(EnumType.ORDINAL)
 	@ElementCollection(targetClass = Permiso.class)
-	@CollectionTable(name = "PERMISOS_USUARIOS", joinColumns = @JoinColumn(name = "USUARIO_ID"))
+	@CollectionTable(name = "PERMISOS_USUARIOS", joinColumns = @JoinColumn(name = "USERS_ARTIFACTS_ID"))
 	@Column(name = "PERMISO_ID")
 	private List<Permiso> permisos;
 

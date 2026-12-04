@@ -7,10 +7,10 @@ import ar.task.scheduler.exceptions.ExistingAddException;
 import ar.task.scheduler.exceptions.UnexistingRemoveException;
 import ar.task.scheduler.exceptions.UserNotFoundException;
 import jakarta.persistence.CascadeType;
-import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
@@ -20,11 +20,11 @@ import jakarta.persistence.Table;
 public class Administrador extends UserArtifact {
 
 	@ManyToMany(cascade = CascadeType.ALL)
-	@CollectionTable(name = "LISTAS_ADMINISTRADORES_Y_USUARIOS", joinColumns = @JoinColumn(name = "ADMIN_ID"))
+	@JoinTable(name = "LISTAS_ADMINISTRADORES_Y_USUARIOS", joinColumns = @JoinColumn(name = "ADMIN_ID"))
 	@Column(name = "USUARIO_ID")
 	private List<Usuario> usuarios;
 	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-	@CollectionTable(name = "PLANTILLAS_GUARDADAS_ADMIN", joinColumns = @JoinColumn(name = "ADMIN_ID"))
+	@JoinTable(name = "PLANTILLAS_GUARDADAS_ADMIN", joinColumns = @JoinColumn(name = "ADMIN_ID"))
 	@Column(name = "PLANTILLA_ID")
 	private List<Plantilla> plantillas;
 

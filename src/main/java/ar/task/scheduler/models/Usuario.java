@@ -11,6 +11,7 @@ import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 
@@ -22,9 +23,9 @@ public class Usuario extends UserArtifact {
 	@CollectionTable(name = "LISTAS_ADMINISTRADORES_Y_USUARIOS", joinColumns = @JoinColumn(name = "USUARIO_ID"))
 	@Column(name = "ADMIN_ID")
 	private List<Administrador> administradores;
-	@ManyToMany(cascade = CascadeType.ALL)
-	@CollectionTable(name = "USUARIOS_TAREAS", joinColumns = @JoinColumn(name = "USUARIO_ID"))
-	@Column(name = "TAREA_ID")
+	@ManyToMany(cascade = {CascadeType.PERSIST,CascadeType.MERGE})
+	@JoinTable(name = "USUARIOS_TAREAS", joinColumns = @JoinColumn(name = "USUARIO_ID"),
+	inverseJoinColumns = @JoinColumn(name="TAREA_ID"))
 	private List<Tarea> tareas;
 
 	Usuario() {}

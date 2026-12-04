@@ -4,9 +4,11 @@ import ar.task.scheduler.models.Administrador;
 
 public class AdministradorHelperTest extends UserArtifactHelperTest {
 
+	private static final String EMAIL_VALIDO_ADMIN = "pruebaAdmin@gmail.com";
 	
+
 	 public static Administrador crearUserValido() {
-			return new Administrador(EMAIL_VALIDO, CONTRASENIA_VALIDA, NOMBRE_VALIDO, APELLIDO_VALIDO);
+			return new Administrador(EMAIL_VALIDO_ADMIN, CONTRASENIA_VALIDA, NOMBRE_VALIDO, APELLIDO_VALIDO);
 		}
 
 		// EMAIL INVALIDO
@@ -28,61 +30,61 @@ public class AdministradorHelperTest extends UserArtifactHelperTest {
 
 		// CONTRASEÑA INVALIDA
 		public static Administrador crearUserContraseniaVacia() {
-			return new Administrador(EMAIL_VALIDO, VARIABLE_VACIA, NOMBRE_VALIDO, APELLIDO_VALIDO);
+			return new Administrador(EMAIL_VALIDO_ADMIN, VARIABLE_VACIA, NOMBRE_VALIDO, APELLIDO_VALIDO);
 		}
 
 		public static Administrador crearUserContraseniaNula() {
-			return new Administrador(EMAIL_VALIDO, VARIABLE_NULL, NOMBRE_VALIDO, APELLIDO_VALIDO);
+			return new Administrador(EMAIL_VALIDO_ADMIN, VARIABLE_NULL, NOMBRE_VALIDO, APELLIDO_VALIDO);
 		}
 
 		public static Administrador crearUserContraseniaCantCaracteresInvalido() {
-			return new Administrador(EMAIL_VALIDO, CONTRASENIA_CANT_CARACTERES, NOMBRE_VALIDO, APELLIDO_VALIDO);
+			return new Administrador(EMAIL_VALIDO_ADMIN, CONTRASENIA_CANT_CARACTERES, NOMBRE_VALIDO, APELLIDO_VALIDO);
 		}
 
 		public static Administrador crearUserContraseniaSinMayuscula() {
-			return new Administrador(EMAIL_VALIDO, CONTRASENIA_SIN_MAYUSCULA, NOMBRE_VALIDO, APELLIDO_VALIDO);
+			return new Administrador(EMAIL_VALIDO_ADMIN, CONTRASENIA_SIN_MAYUSCULA, NOMBRE_VALIDO, APELLIDO_VALIDO);
 		}
 
 		public static Administrador crearUserContraseniaSinNumero() {
-			return new Administrador(EMAIL_VALIDO, CONTRASENIA_SIN_NUMERO, NOMBRE_VALIDO, APELLIDO_VALIDO);
+			return new Administrador(EMAIL_VALIDO_ADMIN, CONTRASENIA_SIN_NUMERO, NOMBRE_VALIDO, APELLIDO_VALIDO);
 		}
 
 		public static Administrador crearUserContraseniaSinEspecial() {
-			return new Administrador(EMAIL_VALIDO, CONTRASENIA_SIN_ESPECIAL, NOMBRE_VALIDO, APELLIDO_VALIDO);
+			return new Administrador(EMAIL_VALIDO_ADMIN, CONTRASENIA_SIN_ESPECIAL, NOMBRE_VALIDO, APELLIDO_VALIDO);
 		}
 
 		// NOMBRE INVALIDO
 		public static Administrador crearUserNombreVacio() {
-			return new Administrador(EMAIL_VALIDO, CONTRASENIA_VALIDA, VARIABLE_VACIA, APELLIDO_VALIDO);
+			return new Administrador(EMAIL_VALIDO_ADMIN, CONTRASENIA_VALIDA, VARIABLE_VACIA, APELLIDO_VALIDO);
 		}
 
 		public static Administrador crearUserNombreNulo() {
-			return new Administrador(EMAIL_VALIDO, CONTRASENIA_VALIDA, VARIABLE_NULL, APELLIDO_VALIDO);
+			return new Administrador(EMAIL_VALIDO_ADMIN, CONTRASENIA_VALIDA, VARIABLE_NULL, APELLIDO_VALIDO);
 		}
 
 		public static Administrador crearUserNombreMinCantidadCaracteres() {
-			return new Administrador(EMAIL_VALIDO, CONTRASENIA_VALIDA, STRING_MIN_CANT_CARACTERES, APELLIDO_VALIDO);
+			return new Administrador(EMAIL_VALIDO_ADMIN, CONTRASENIA_VALIDA, STRING_MIN_CANT_CARACTERES, APELLIDO_VALIDO);
 		}
 
 		public static Administrador crearUserNombreMaxCantidadCaracteres() {
-			return new Administrador(EMAIL_VALIDO, CONTRASENIA_VALIDA, STRING_MAX_CANT_CARACTERES, APELLIDO_VALIDO);
+			return new Administrador(EMAIL_VALIDO_ADMIN, CONTRASENIA_VALIDA, STRING_MAX_CANT_CARACTERES, APELLIDO_VALIDO);
 		}
 
 		// APELLIDO INVALIDO
 		public static Administrador crearUserApellidoVacio() {
-			return new Administrador(EMAIL_VALIDO, CONTRASENIA_VALIDA, NOMBRE_VALIDO, VARIABLE_VACIA);
+			return new Administrador(EMAIL_VALIDO_ADMIN, CONTRASENIA_VALIDA, NOMBRE_VALIDO, VARIABLE_VACIA);
 		}
 
 		public static Administrador crearUserApellidoNulo() {
-			return new Administrador(EMAIL_VALIDO, CONTRASENIA_VALIDA, NOMBRE_VALIDO, VARIABLE_NULL);
+			return new Administrador(EMAIL_VALIDO_ADMIN, CONTRASENIA_VALIDA, NOMBRE_VALIDO, VARIABLE_NULL);
 		}
 
 		public static Administrador crearUserApellidoMinCantidadCaracteres() {
-			return new Administrador(EMAIL_VALIDO, CONTRASENIA_VALIDA, NOMBRE_VALIDO, STRING_MIN_CANT_CARACTERES);
+			return new Administrador(EMAIL_VALIDO_ADMIN, CONTRASENIA_VALIDA, NOMBRE_VALIDO, STRING_MIN_CANT_CARACTERES);
 		}
 
 		public static Administrador crearUserApellidoMaxCantidadCaracteres() {
-			return new Administrador(EMAIL_VALIDO, CONTRASENIA_VALIDA, NOMBRE_VALIDO, STRING_MAX_CANT_CARACTERES);
+			return new Administrador(EMAIL_VALIDO_ADMIN, CONTRASENIA_VALIDA, NOMBRE_VALIDO, STRING_MAX_CANT_CARACTERES);
 		}
 	
 }

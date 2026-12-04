@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import ar.task.scheduler.exceptions.QuantityCharactersException;
 import ar.task.scheduler.exceptions.UserEmailException;
+import ar.task.scheduler.exceptions.UserPasswordException;
 import ar.task.scheduler.models.helpers.UsuarioHelperTest;
 
 
@@ -42,6 +43,39 @@ public class UsuarioEntityTest extends BaseEntityTest {
 		public  void testcrearUserEmailCantCaracteresInvalido() {
 			assertThrows(QuantityCharactersException.class, () -> UsuarioHelperTest.crearUserEmailCantCaracteresInvalido());
 		}
+		
+		// CONTRASEÑA INVALIDA
+		@Test
+		public void testcrearUserContraseniaVacia() {
+			assertThrows(UserPasswordException.class, () -> UsuarioHelperTest.crearUserContraseniaVacia());
+		}
+
+		@Test
+		public void testcrearUserContraseniaNula() {
+			assertThrows(UserPasswordException.class, () -> UsuarioHelperTest.crearUserContraseniaNula());
+		}
+
+		@Test
+		public void testcrearUserContraseniaCantCaracteresInvalido() {
+			assertThrows(QuantityCharactersException.class,
+					() -> UsuarioHelperTest.crearUserContraseniaCantCaracteresInvalido());
+		}
+
+		@Test
+		public void testcrearUserContraseniaSinMayuscula() {
+			assertThrows(UserPasswordException.class, () -> UsuarioHelperTest.crearUserContraseniaSinMayuscula());
+		}
+
+		@Test
+		public void testcrearUserContraseniaSinNumero() {
+			assertThrows(UserPasswordException.class, () -> UsuarioHelperTest.crearUserContraseniaSinNumero());
+		}
+
+		@Test
+		public void testcrearUserContraseniaSinEspecial() {
+			assertThrows(UserPasswordException.class, () -> UsuarioHelperTest.crearUserContraseniaSinEspecial());
+		}
+		
 		
 		
 		// NOMBRE INVALIDO

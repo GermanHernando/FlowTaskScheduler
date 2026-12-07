@@ -3,9 +3,6 @@ package ar.task.scheduler.models;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-
 import ar.task.scheduler.enums.Permiso;
 import ar.task.scheduler.exceptions.QuantityCharactersException;
 import ar.task.scheduler.exceptions.UserEmailException;
@@ -106,16 +103,16 @@ public abstract class UserArtifact extends Persistible {
 		return apellido;
 	}
 
-	protected List<Permiso> getPermisos() {
-		return this.permisos;
-	}
-
-	public List<GrantedAuthority> coleccionAutorizaciones() {
-		List<GrantedAuthority> credenciales = new ArrayList<GrantedAuthority>();
-		for (Permiso permiso : this.permisos) {
-			credenciales.add(new SimpleGrantedAuthority(permiso.securityName()));
-		}
-		return credenciales;
-	}
+//	protected List<Permiso> getPermisos() {
+//		return this.permisos;
+//	}
+//
+//	public List<GrantedAuthority> coleccionAutorizaciones() {
+//		List<GrantedAuthority> credenciales = new ArrayList<GrantedAuthority>();
+//		for (Permiso permiso : this.permisos) {
+//			credenciales.add(new SimpleGrantedAuthority(permiso.securityName()));
+//		}
+//		return credenciales;
+//	}
 
 }

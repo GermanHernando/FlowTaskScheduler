@@ -27,10 +27,10 @@
 			<artifactId>spring-boot-starter</artifactId>
 		</dependency>
 		<!-- Spring Boot Security-->
-		<dependency>
+		<!--<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-security</artifactId>
-		</dependency>
+		</dependency>-->
 		<!-- Spring Boot JPA -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -52,10 +52,10 @@
 			<artifactId>spring-boot-starter-thymeleaf</artifactId>
 		</dependency>
 		<!-- Spring Boot Thymeleaf Security-->
-		<dependency>
+		<!--<dependency>
 			<groupId>org.thymeleaf.extras</groupId>
 			<artifactId>thymeleaf-extras-springsecurity6</artifactId>
-		</dependency>
+		</dependency>-->
 		<!--  Spring Boot Test includes JUnit -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

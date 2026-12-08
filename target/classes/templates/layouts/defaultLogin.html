@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f5">
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+  <main class="login-layout">
+    <section class="login-card">
+      <a class="brand" th:href="@{/login}" aria-label="Gestor de Eventos y Tareas">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 3v3m10-3v3M4.5 9h15M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"
+                  stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="m9 14 2 2 4-4" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Gestor<span class="brand-light"> de Eventos y Tareas</span></span>
+      </a>
+
+      <div layout:fragment="content">
+        <!-- Cada página inserta aquí su contenido -->
+      </div>
+    </section>
+
+    <footer>Organizá las tareas del equipo, día a día.</footer>
+  </main>
+</body>
+</html>

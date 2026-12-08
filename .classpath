@@ -73,6 +73,10 @@
   <classpathentry kind="var" path="M2_REPO/org/thymeleaf/thymeleaf/3.1.5.RELEASE/thymeleaf-3.1.5.RELEASE.jar"/>
   <classpathentry kind="var" path="M2_REPO/org/attoparser/attoparser/2.0.7.RELEASE/attoparser-2.0.7.RELEASE.jar"/>
   <classpathentry kind="var" path="M2_REPO/org/unbescape/unbescape/1.1.6.RELEASE/unbescape-1.1.6.RELEASE.jar"/>
+  <classpathentry kind="var" path="M2_REPO/nz/net/ultraq/thymeleaf/thymeleaf-layout-dialect/4.0.1/thymeleaf-layout-dialect-4.0.1.jar"/>
+  <classpathentry kind="var" path="M2_REPO/org/apache/groovy/groovy/4.0.32/groovy-4.0.32.jar"/>
+  <classpathentry kind="var" path="M2_REPO/nz/net/ultraq/groovy/groovy-extensions/4.0.0/groovy-extensions-4.0.0.jar"/>
+  <classpathentry kind="var" path="M2_REPO/nz/net/ultraq/thymeleaf/thymeleaf-expression-processor/4.0.0/thymeleaf-expression-processor-4.0.0.jar"/>
   <classpathentry kind="var" path="M2_REPO/org/springframework/boot/spring-boot-starter-test/3.5.15/spring-boot-starter-test-3.5.15.jar"/>
   <classpathentry kind="var" path="M2_REPO/org/springframework/boot/spring-boot-test/3.5.15/spring-boot-test-3.5.15.jar"/>
   <classpathentry kind="var" path="M2_REPO/org/springframework/spring-test/6.2.19/spring-test-6.2.19.jar"/>

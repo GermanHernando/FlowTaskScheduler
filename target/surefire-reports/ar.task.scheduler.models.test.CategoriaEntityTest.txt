@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: ar.task.scheduler.models.test.CategoriaEntityTest
 -------------------------------------------------------------------------------
-Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in ar.task.scheduler.models.test.CategoriaEntityTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in ar.task.scheduler.models.test.CategoriaEntityTest

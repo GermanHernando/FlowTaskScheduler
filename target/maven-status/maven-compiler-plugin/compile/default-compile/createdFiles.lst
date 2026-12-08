@@ -18,6 +18,7 @@ ar\task\scheduler\App.class
 ar\task\scheduler\repositories\PlantillaRepository.class
 ar\task\scheduler\services\AdministradorService.class
 ar\task\scheduler\services\UsuarioService.class
+ar\task\scheduler\controllers\RegistroUsersController.class
 ar\task\scheduler\enums\Permiso.class
 ar\task\scheduler\services\UserArtifactServiceImp.class
 ar\task\scheduler\repositories\BaseRepository.class

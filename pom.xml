@@ -51,6 +51,12 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-thymeleaf</artifactId>
 		</dependency>
+		<!-- Spring Boot Thymeleaf Layout-->
+		<dependency>
+		    <groupId>nz.net.ultraq.thymeleaf</groupId>
+		    <artifactId>thymeleaf-layout-dialect</artifactId>
+		    <version>4.0.1</version>
+		</dependency>
 		<!-- Spring Boot Thymeleaf Security-->
 		<!--<dependency>
 			<groupId>org.thymeleaf.extras</groupId>

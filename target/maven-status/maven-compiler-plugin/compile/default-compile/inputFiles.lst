@@ -1,6 +1,7 @@
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\App.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\controllers\IndexController.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\controllers\LoginController.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\controllers\RegistroUsersController.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\enums\EstadoTarea.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\enums\Permiso.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\exceptions\AdminNotFoundException.java

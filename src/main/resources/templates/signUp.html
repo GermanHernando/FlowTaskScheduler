@@ -7,33 +7,33 @@
 <body>
   <div layout:fragment="content">
     <div class="login-heading">
-      <p class="eyebrow">ESPACIO DE TRABAJO</p>
+      <p class="eyebrow" th:text="#{login.work.space}"></p>
       <h1 id="signup-title">Crear cuenta</h1>
       <p>Completá tus datos para registrarte.</p>
     </div>
 
     <form class="login-form">
-      <label for="email">Correo electrónico</label>
+      <label for="email" th:text="#{user.email}"></label>
       <input id="email" name="email" type="email"
              placeholder="nombre@equipo.com" autocomplete="email" required>
 
-      <label for="nombre">Nombre</label>
+      <label for="nombre" th:text="#{user.name}"></label>
       <input id="nombre" name="nombre" type="text"
              placeholder="Nombre" autocomplete="given-name" required>
 
-      <label for="apellido">Apellido</label>
+      <label for="apellido" th:text="#{user.surname}"></label>
       <input id="apellido" name="apellido" type="text"
              placeholder="Apellido" autocomplete="family-name" required>
 
-      <label for="contrasenia">Contraseña</label>
+      <label for="contrasenia" th:text="#{user.password}"></label>
       <input id="contrasenia" name="contrasenia" type="password"
              placeholder="Ingresá una contraseña"
              autocomplete="new-password" required>
 
-      <button type="button">Registrarme <span aria-hidden="true">→</span></button>
+      <button type="button" th:text="#{login.register}"><span aria-hidden="true">→</span></button>
     </form>
 
-    <p class="login-note">¿Ya tenés una cuenta? <a th:href="@{/login}">Iniciá sesión</a></p>
+    <p class="login-note">¿Ya tenés una cuenta? <a th:href="@{/login}" th:text="#{login.init}"></a></p>
   </div>
 </body>
 </html>

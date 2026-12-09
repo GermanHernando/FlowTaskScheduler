@@ -7,28 +7,28 @@
 <body>
   <div layout:fragment="content">
     <div class="login-heading">
-      <p class="eyebrow">ESPACIO DE TRABAJO</p>
+      <p class="eyebrow" th:text="#{login.work.space}"></p>
       <h1 id="login-title">¡Qué bueno verte!</h1>
       <p>Ingresá tus datos para continuar.</p>
     </div>
 
     <form class="login-form">
-      <label for="username">Correo electrónico</label>
+      <label for="username" th:text="#{user.email}"></label>
       <input id="username" name="username" type="email"
              placeholder="nombre@equipo.com"
              autocomplete="username" required>
 
       <div class="password-label">
-        <label for="password">Contraseña</label>
+        <label for="password" th:text="#{user.password}"></label>
       </div>
       <input id="password" name="password" type="password"
              placeholder="Ingresá tu contraseña"
              autocomplete="current-password" required>
 
-      <button type="button">Iniciar sesión <span aria-hidden="true">→</span></button>
+      <button type="button" th:text="#{login.init}"><span aria-hidden="true">→</span></button>
     </form>
 
-    <p class="login-note">¿No tenés una cuenta? <a th:href="@{/registro}">Creá una</a></p>
+    <p class="login-note">¿No tenés una cuenta? <a th:href="@{/registro}" th:text="#{login.register}"></a></p>
     <p class="login-note">
       ¿No tenés acceso? Comunicate con la persona administradora del equipo.
     </p>

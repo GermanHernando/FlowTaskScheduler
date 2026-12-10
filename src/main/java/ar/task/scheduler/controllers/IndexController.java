@@ -4,9 +4,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
-public class IndexController {
+public class IndexController extends BaseController{
 
-	@GetMapping("/index")
+	public static final String INDEX_URL = "/index";
+	
+	@GetMapping(value=INDEX_URL)
 	public String index() {
 		return "index";
 	}

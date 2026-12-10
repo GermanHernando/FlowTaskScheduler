@@ -12,25 +12,27 @@
       <p>Completá tus datos para registrarte.</p>
     </div>
 
-    <form class="login-form">
-      <label for="email" th:text="#{user.email}"></label>
-      <input id="email" name="email" type="email"
-             placeholder="nombre@equipo.com" autocomplete="email" required>
-
+    <form class="login-form" th:object="${form}" th:action="@{/registro}" method="post">
+     
       <label for="nombre" th:text="#{user.name}"></label>
-      <input id="nombre" name="nombre" type="text"
+      <input id="nombre" th:field="*{nombre}" name="nombre" type="text"
              placeholder="Nombre" autocomplete="given-name" required>
 
       <label for="apellido" th:text="#{user.surname}"></label>
-      <input id="apellido" name="apellido" type="text"
+      <input id="apellido" th:field="*{apellido}" name="apellido" type="text"
              placeholder="Apellido" autocomplete="family-name" required>
+             
+      <label for="email" th:text="#{user.email}"></label>
+      <input id="email" th:field="*{email}" name="email" type="email"
+             placeholder="nombre@equipo.com" autocomplete="email" required>
+             
 
       <label for="contrasenia" th:text="#{user.password}"></label>
-      <input id="contrasenia" name="contrasenia" type="password"
+      <input id="contrasenia" th:field="*{password}" name="contrasenia" type="password"
              placeholder="Ingresá una contraseña"
              autocomplete="new-password" required>
 
-      <button type="button" th:text="#{login.register}"><span aria-hidden="true">→</span></button>
+      <button type="submit" th:text="#{login.register}"><span aria-hidden="true">→</span></button>
     </form>
 
     <p class="login-note">¿Ya tenés una cuenta? <a th:href="@{/login}" th:text="#{login.init}"></a></p>

@@ -53,4 +53,14 @@ public class AdministradorServiceImp extends UserArtifactServiceImp<Administrado
 
 	}
 
+
+	@Override
+	public void registrar(String email, String password, String nombre, String apellido) {
+		Administrador admin = new Administrador(email, password, nombre, apellido);
+		repository().save(admin);
+	}
+
+	
+	
+	
 }

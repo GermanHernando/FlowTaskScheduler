@@ -1,5 +1,7 @@
 package ar.task.scheduler.repositories;
 
+import java.util.List;
+
 import org.springframework.data.repository.NoRepositoryBean;
 
 import ar.task.scheduler.models.UserArtifact;
@@ -8,5 +10,6 @@ import ar.task.scheduler.models.UserArtifact;
 public interface UserArtifactRepository <T extends UserArtifact> extends BaseRepository<T>{
 
 	public T findByEmail (String email);
+	public List<T> findAllByEmail (String email);
 	
 }

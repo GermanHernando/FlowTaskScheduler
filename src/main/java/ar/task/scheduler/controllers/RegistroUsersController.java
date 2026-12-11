@@ -31,7 +31,7 @@ public class RegistroUsersController extends BaseController{
 	@PostMapping(value=REGISTRO_USERS_URL)
 	public String registracion(@ModelAttribute(FORM_ATRIBUTTE) RegistracionForm formulario) {
 		this.adminService.registrar(formulario.getEmail(), formulario.getPassword(), formulario.getNombre(), formulario.getApellido());
-		return redirect(LoginController.LOGIN_URL);
+		return redirect(LoginController.SIGN_IN_URL);
 	}
 	
 	

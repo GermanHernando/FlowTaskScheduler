@@ -32,10 +32,10 @@
              placeholder="Ingresá una contraseña"
              autocomplete="new-password" required>
 
-      <button type="submit" th:text="#{login.register}"><span aria-hidden="true">→</span></button>
+      <button type="submit" th:text="#{login.register}"><span aria-hidden="true"></span></button>
     </form>
 
-    <p class="login-note">¿Ya tenés una cuenta? <a th:href="@{/login}" th:text="#{login.init}"></a></p>
+    <p class="login-note">¿Ya tenés una cuenta? <a th:href="@{/signIn}" th:text="#{login.init}"></a></p>
   </div>
 </body>
 </html>

@@ -12,7 +12,7 @@
       <p>Ingresá tus datos para continuar.</p>
     </div>
 
-    <form class="login-form" th:object="${form}" th:action="@{/iniciarSesion}" th:method="post">
+    <form class="login-form" th:object="${form}" th:action="@{/login}" th:method="post">
       <label for="username" th:text="#{user.email}"></label>
       <input id="username" name="username" type="email"
              placeholder="nombre@equipo.com"
@@ -25,7 +25,7 @@
              placeholder="Ingresá tu contraseña"
              autocomplete="current-password" required>
 
-      <button type="submit" th:text="#{login.init}"><span aria-hidden="true">→</span></button>
+      <button type="submit" th:text="#{login.init}"><span aria-hidden="true"></span></button>
     </form>
 
     <p class="login-note">¿No tenés una cuenta? <a th:href="@{/signUp}" th:text="#{login.register}"></a></p>

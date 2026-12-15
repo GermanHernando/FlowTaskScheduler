@@ -23,14 +23,14 @@ public class UserArtifactValidator {
 	private static final String MSJ_ERROR_CONTRASENIA_NUMBER = "La contrasenia debe contener al menos un numero";
 	private static final String MSJ_ERROR_CONTRASENIA_CHARACTER_ESP = "La contrasenia debe contener un caracter especial";
 	private static final String MSJ_ERROR_CONTRASENIA_SPACES = "La contrasenia no puede contener espacios";
-	private static final int MIN_TAMANIO_EMAIL = 8;
-	private static final int MAX_TAMANIO_EMAIL = 60;
-	private static final int MAX_TAMANIO_CONTRASENIA = 30;
-	private static final int MIN_TAMANIO_CONTRASENIA = 8;
+	public static final int MIN_TAMANIO_EMAIL = 8;
+	public static final int MAX_TAMANIO_EMAIL = 60;
+	public static final int MAX_TAMANIO_CONTRASENIA = 30;
+	public static final int MIN_TAMANIO_CONTRASENIA = 8;
 	private static final String MSJ_ERROR_NOMBRE = "El nombre no puede ser vacío o contener caracteres especiales";
 	private static final String MSJ_ERROR_APELLIDO = "El apellido no puede ser vacío o contener caracteres especiales";
-	private static final int MIN_CANT_CHARACTER_NOMBRE_APELLIDO = 4;
-	private static final int MAX_CANT_CHARACTER_NOMBRE_APELLIDO = 40;
+	public static final int MIN_CANT_CHARACTER_NOMBRE_APELLIDO = 4;
+	public static final int MAX_CANT_CHARACTER_NOMBRE_APELLIDO = 40;
 
 	public static String emailValidator(String email) throws QuantityCharactersException {
 		if (email == null || email.isBlank()) {

@@ -3,6 +3,7 @@ package ar.task.scheduler.services;
 import java.util.List;
 
 import ar.task.scheduler.exceptions.ExistingAddException;
+import ar.task.scheduler.exceptions.MultipleUsersFoundException;
 import ar.task.scheduler.exceptions.UnexistingRemoveException;
 import ar.task.scheduler.models.UserArtifact;
 import ar.task.scheduler.repositories.UserArtifactRepository;
@@ -41,7 +42,9 @@ public abstract class UserArtifactServiceImp<T extends UserArtifact> extends CRU
 		if(usuarios!=null && !usuarios.isEmpty()) {
 			if(usuarios.size()==1) {
 				encontrado=usuarios.get(0);
-			}else new MultipleUsersFoundException(email);
+			}else {
+				throw new MultipleUsersFoundException(email);
+			}
 		}
 		
 		return encontrado;

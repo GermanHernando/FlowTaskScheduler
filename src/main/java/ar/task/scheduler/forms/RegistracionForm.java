@@ -1,25 +1,14 @@
 package ar.task.scheduler.forms;
 
-public class RegistracionForm {
+import ar.task.scheduler.models.validators.UserArtifactValidator;
+
+public class RegistracionForm extends AuthForm {
 	
-	private String email;
-	private String password;
+	
 	private String nombre;
 	private String apellido;
 	
 	
-	public String getEmail() {
-		return email;
-	}
-	public void setEmail(String email) {
-		this.email = email;
-	}
-	public String getPassword() {
-		return password;
-	}
-	public void setPassword(String password) {
-		this.password = password;
-	}
 	public String getNombre() {
 		return nombre;
 	}
@@ -33,6 +22,13 @@ public class RegistracionForm {
 		this.apellido = apellido;
 	}
 	
+	public int getNickNameMinLenght() {
+		return UserArtifactValidator.MIN_CANT_CHARACTER_NOMBRE_APELLIDO;
+	}
+	
+	public int getNickNameMaxLenght() {
+		return UserArtifactValidator.MAX_CANT_CHARACTER_NOMBRE_APELLIDO;
+	}
 	
 	
 	

@@ -225,6 +225,12 @@ a:focus-visible {
   text-align: center;
 }
 
+.error{
+	color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 4px;
+}
+
 @media (max-width: 480px) {
   .login-layout {
     padding: 20px 14px;

@@ -51,5 +51,10 @@ public abstract class UserArtifactServiceImp<T extends UserArtifact> extends CRU
 	}
 	
 	
+	public List<T> listAll() {
+		return this.repository().findAll();
+	}
+
+	
 
 }

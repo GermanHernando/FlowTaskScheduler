@@ -8,7 +8,7 @@ import ar.task.scheduler.forms.LoginForm;
 import ar.task.scheduler.models.UserArtifact;
 
 @Component
-public class LoginFormValidator extends AuthArtifactForm<LoginForm>{
+public class LoginFormValidator extends AuthArtifactFormValidator<LoginForm>{
 
 	
 	@Override
@@ -21,12 +21,11 @@ public class LoginFormValidator extends AuthArtifactForm<LoginForm>{
 	@Override
 	public void validate(Object target, Errors errors) {
 		LoginForm form = (LoginForm)target;
-		validateUserAndPassword(form, errors);
+		validateEmail(form, errors);
+		validatePassword(form, errors);
+		
 		try {
-			 UserArtifact existente = this.userService.buscarPorEmail(form.getEmail());
-		        if (existente == null) {
-		            existente = this.adminService.buscarPorEmail(form.getEmail());
-		        }
+			 UserArtifact existente = this.service.buscarUsuario(form.getEmail());
 		        if (existente == null) {
 		            errors.rejectValue("email", "email.not.exists");
 		        }

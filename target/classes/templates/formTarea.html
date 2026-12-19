@@ -1,0 +1,24 @@
+<form id="f" class="task-form">
+  <h3 id="dt">Nueva tarea</h3>
+  <label>Tarea<input id="fT" required placeholder="Ej: Ir a oficina"></label>
+  <div class="task-form-row">
+    <label>Fecha<input type="date" id="fD" required></label>
+    <label>Hora<input type="time" id="fH"></label>
+  </div>
+  <div class="task-form-row">
+    <label>Responsable<select id="fP"></select></label>
+    <label>Repetir<select id="fR"><option value="">No se repite</option><option value="w">Cada semana</option><option value="m">Cada mes</option></select></label>
+  </div>
+  <label>Categoría<select id="fCategory"><option value="">Sin categoría</option></select></label>
+  <label>Recordatorio<select id="fN"><option value="">Sin recordatorio</option><option value="0">A la hora</option><option value="10">10 min antes</option><option value="60">1 hora antes</option><option value="1440">1 día antes</option></select></label>
+  <label class="task-completion-setting"><input type="checkbox" class="ck" id="fRequiresCompletion" checked> Usuario debe marcar cuando complete la tarea</label>
+  <label class="task-complete" id="completion-control"><input type="checkbox" class="ck" id="fC"> Marcar como completada</label>
+  <div class="acts">
+    <button type="button" class="btn dng" id="del">Eliminar</button>
+    <span class="sp"></span>
+  </div>
+  <div class="task-save-actions">
+    <button class="btn" id="save" value="ok">Guardar</button>
+    <button type="button" class="btn" id="saveTemplate">Guardar como plantilla</button>
+  </div>
+</form>

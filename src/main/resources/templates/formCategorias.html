@@ -1,0 +1,12 @@
+<section class="admin-section">
+  <h4>Categorías</h4>
+  <form class="category-form" id="category-form">
+    <label for="category-name" class="is-hidden">Nombre de la categoría</label>
+    <input id="category-name" name="categoryName" placeholder="Nombre de la categoría" maxlength="40">
+    <label for="category-color" class="is-hidden">Color de la categoría</label>
+    <input id="category-color" name="categoryColor" type="color" value="#7c6cf0" aria-label="Color de la categoría">
+    <button type="button" class="btn pri" data-a="ac">Agregar categoría</button>
+  </form>
+  <p id="admin-category-message" class="mut" role="status" aria-live="polite"></p>
+  <div id="admin-category-list" aria-label="Listado de categorías"></div>
+</section>

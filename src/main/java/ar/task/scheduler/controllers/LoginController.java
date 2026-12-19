@@ -17,7 +17,7 @@ import ar.task.scheduler.validators.LoginFormValidator;
 @Controller
 public class LoginController extends BaseController{
 
-	//TODO Re veer porque BaseController podría manejar el validator del form con Generics
+	
 	public static final String SIGN_IN_URL = "/signIn";
 	public static final String LOGIN_URL = "/login";
 	

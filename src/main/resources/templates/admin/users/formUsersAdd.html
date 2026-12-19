@@ -1,0 +1,26 @@
+<section id="admin-user-add-view">
+  <form class="user-form" id="user-form" th:object="${form}" th:action="@{admin/user/save}" method="post">
+    <div class="user-form-row">
+      <label th:text="#{user.name}">
+        <input type="text" id="user-name" autocomplete="given-name" required>
+      </label>
+      <label th:text="#{user.surname}">
+        <input type="text" id="user-surname" autocomplete="family-name" required>
+      </label>
+    </div>
+
+    <label th:text="#{user.email}">
+      <input type="email" id="user-email" autocomplete="email" required>
+    </label>
+
+    <label>Rol
+      <select id="user-role" required>
+        <option value="Usuario">Usuario</option>
+        <option value="Administrador">Administrador</option>
+      </select>
+    </label>
+
+    <button class="btn pri" type="button" data-a="ap">Agregar usuario</button>
+    <p class="mut" id="admin-user-message"></p>
+  </form>
+</section>

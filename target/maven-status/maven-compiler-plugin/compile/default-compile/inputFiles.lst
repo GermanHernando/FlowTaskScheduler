@@ -1,12 +1,16 @@
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\App.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\controllers\admin\UsuarioAdminController.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\controllers\AppController.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\controllers\BaseController.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\controllers\IndexController.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\controllers\LoginController.java
-C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\controllers\RegistroUsersController.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\controllers\RegistroController.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\enums\EstadoTarea.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\enums\Permiso.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\exceptions\AdminNotFoundException.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\exceptions\ExistingAddException.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\exceptions\ListException.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\exceptions\MultipleUsersFoundException.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\exceptions\QuantityCharactersException.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\exceptions\TaskSearchException.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\exceptions\UnexistingRemoveException.java
@@ -14,6 +18,9 @@ C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\exceptions\
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\exceptions\UserException.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\exceptions\UserNotFoundException.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\exceptions\UserPasswordException.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\forms\AuthForm.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\forms\LoginForm.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\forms\RegistracionForm.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\helpers\validators\QuantityCharacterValidator.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\models\Administrador.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\models\Categoria.java
@@ -51,3 +58,6 @@ C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\Us
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\UserArtifactServiceImp.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\UsuarioService.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\UsuarioServiceImp.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\validators\AuthArtifactForm.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\validators\LoginFormValidator.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\validators\RegistroFormsValidator.java

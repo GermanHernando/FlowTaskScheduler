@@ -14,22 +14,22 @@
 
     <form class="login-form" th:object="${form}" th:action="@{/login}" th:method="post">
       <label for="username" th:text="#{user.email}"></label>
-      <input id="username" name="username" type="email"
+      <input id="username" th:field="*{email}" type="email"
              placeholder="nombre@equipo.com"
-             autocomplete="username" required>
-             <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}" 
+             autocomplete="username" required
              th:minlength="${form.getEmailMinLenght()}"
-             th:maxlength="${form.getEmailMaxLenght()}"></div>
+             th:maxlength="${form.getEmailMaxLenght()}">
+      <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
 
       <div class="password-label">
         <label for="password" th:text="#{user.password}"></label>
       </div>
-      <input id="password" name="password" type="password"
+      <input id="password" th:field="*{password}" type="password"
              placeholder="Ingresá tu contraseña"
-             autocomplete="current-password" required>
-             <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"
+             autocomplete="current-password" required
              th:minlength="${form.getPasswordMinLenght()}"
-             th:maxlength="${form.getPasswordMaxLenght()}"></div>
+             th:maxlength="${form.getPasswordMaxLenght()}">
+      <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
 
       <button type="submit" th:text="#{login.init}"><span aria-hidden="true"></span></button>
     </form>

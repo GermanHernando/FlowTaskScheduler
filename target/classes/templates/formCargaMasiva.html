@@ -1,0 +1,38 @@
+<section class="admin-section bulk-form">
+  <h4>Asignación masiva</h4>
+  <p class="bulk-description">Crea una tarea por cada día elegido dentro del rango.</p>
+  <div class="admin-row">
+    <input id="bT" placeholder="Tarea (ej: Coordinar reunión)">
+    <input type="time" id="bH" class="admin-time" aria-label="Hora">
+  </div>
+  <div class="admin-row">
+    <input type="date" id="bD1" aria-label="Desde">
+    <input type="date" id="bD2" aria-label="Hasta">
+  </div>
+  <label>Categoría<select id="bCategory"><option value="">Sin categoría</option></select></label>
+  <div id="admin-bulk-days" class="admin-choice-grid"></div>
+  <div id="admin-bulk-people" class="admin-choice-grid"></div>
+  <div id="bFix" class="admin-fixed-days is-hidden"></div>
+  <div class="admin-row">
+    <select id="bM" aria-label="Reparto">
+      <option value="rot">Rotar entre las personas elegidas</option>
+      <option value="all">Una tarea para cada persona</option>
+      <option value="fix">Días fijos por persona</option>
+      <option value="none">Sin asignar</option>
+    </select>
+    <select id="bN" aria-label="Recordatorio">
+      <option value="">Sin recordatorio</option>
+      <option value="0">A la hora</option>
+      <option value="10">10 min antes</option>
+      <option value="60">1 hora antes</option>
+      <option value="1440">1 día antes</option>
+    </select>
+  </div>
+  <label class="admin-choice admin-requires-completion"><input type="checkbox" class="ck" id="bRequiresCompletion" checked> Usuario debe marcar cuando complete la tarea</label>
+  <label class="admin-choice admin-skip-holidays"><input type="checkbox" class="ck" id="bF" checked> Omitir feriados</label>
+  <div class="admin-row">
+    <button class="btn pri" data-a="bk">Crear tareas</button>
+    <button class="btn" data-a="ub">Deshacer última carga</button>
+  </div>
+  <p id="aMsg" class="err"></p>
+</section>

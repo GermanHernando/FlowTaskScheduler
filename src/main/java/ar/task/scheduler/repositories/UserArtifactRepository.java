@@ -12,4 +12,5 @@ public interface UserArtifactRepository <T extends UserArtifact> extends BaseRep
 	public T findByEmail (String email);
 	public List<T> findAllByEmail (String email);
 	
+	
 }

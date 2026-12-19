@@ -12,20 +12,20 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import ar.task.scheduler.forms.RegistracionForm;
-import ar.task.scheduler.services.AdministradorService;
+import ar.task.scheduler.services.UsuarioService;
 import ar.task.scheduler.validators.RegistroFormsValidator;
 
 @Controller
 public class RegistroController extends BaseController{
 
-	//Se registra el administrador se registra al abonar el servicio.
+	//Se registra el administrador al abonar el servicio.
 	//El administrador da de alta a los usuarios
 	
 	public static final String SIGN_UP_URL = "/signUp";
 	public static final String REGISTRO_USERS_URL = "/registro";
 	
 	@Autowired
-	private AdministradorService adminService;
+	private UsuarioService usuarioService;
 	@Autowired
 	private RegistroFormsValidator validator;
 	
@@ -47,7 +47,7 @@ public class RegistroController extends BaseController{
 		if(results.hasErrors()) {
 			url="signUp";
 		}else {
-			this.adminService.registrar(formulario.getEmail(), formulario.getPassword(), formulario.getNombre(), formulario.getApellido());			
+			this.usuarioService.registrar(formulario.getEmail(), formulario.getPassword(), formulario.getNombre(), formulario.getApellido());			
 		}
 		return url;
 	}

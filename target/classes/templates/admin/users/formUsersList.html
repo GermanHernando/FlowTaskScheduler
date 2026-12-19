@@ -1,0 +1,76 @@
+<section id="admin-user-edit-view">
+  <div id="admin-user-browser">
+    <form class="user-search" th:action="@{/formUsersList}" method="get">
+      <label>Buscar usuario
+        <input type="search" id="user-search" name="q" placeholder="Nombre, correo o rol">
+      </label>
+    </form>
+
+    <p class="mut" id="admin-user-count"></p>
+
+    <div id="admin-user-list">
+      <div th:if="${#lists.isEmpty(list)}" class="mut">
+        No hay usuarios registrados.
+      </div>
+
+        <div class="user-item" th:each="u : ${list}">
+        <div>
+          <strong th:text="${u.nombre + ' ' + u.apellido}">Nombre y Apellido</strong>
+          <span class="mut" th:text="${u.email}">correo@ejemplo.com</span>
+          <!--  <small th:text="${u.permiso}">Permiso</small>-->
+        </div>
+
+        <a class="btn" th:href="@{/formUsuarios/editar/{id}(id=${u.id})}">Editar</a>
+      </div>
+    </div> 
+    
+    
+
+    <div id="admin-user-pagination" class="user-pagination"></div>
+  </div>
+</section> 
+
+ 
+  <div id="user-edit-container"></div>
+  <p class="mut" id="admin-user-edit-status"></p>
+
+  <template id="user-edit-template">
+    <form class="user-form" id="user-edit-form">
+      <input type="hidden" id="user-edit-id">
+      <div class="user-form-row">
+        <label th:text="#{user.name}">
+          <input type="text" id="user-edit-name" autocomplete="given-name" required>
+        </label>
+        <label th:text="#{user.surname}">
+          <input type="text" id="user-edit-surname" autocomplete="family-name" required>
+        </label>
+      </div>
+
+      <label th:text="#{user.email}">
+        <input type="email" id="user-edit-email" autocomplete="email" required>
+      </label>
+
+      <label>Rol
+        <select id="user-edit-role" required>
+          <option value="Usuario">Usuario</option>
+          <option value="Administrador">Administrador</option>
+        </select>
+      </label>
+
+      <section class="user-password-reset" aria-labelledby="user-password-title">
+        <h4 id="user-password-title">Blanquear contraseña</h4>
+        <label class="user-password-checkbox">
+          <input type="checkbox" class="ck" id="user-reset-password">
+          Al guardar, deja la contraseña en null
+        </label>
+        <p>Marcá esta opción para blanquear la contraseña al guardar los cambios.</p>
+      </section>
+
+      <div class="acts">
+        <button type="button" class="btn" data-user-cancel>Volver a resultados</button>
+        <button class="btn pri" type="submit">Guardar cambios</button>
+      </div>
+      <p class="mut" id="user-edit-message"></p>
+    </form>
+  </template>
+

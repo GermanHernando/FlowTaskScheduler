@@ -9,29 +9,17 @@ import ar.task.scheduler.exceptions.UserEmailException;
 import ar.task.scheduler.exceptions.UserPasswordException;
 import ar.task.scheduler.forms.AuthForm;
 import ar.task.scheduler.models.validators.UserArtifactValidator;
-import ar.task.scheduler.services.AdministradorService;
-import ar.task.scheduler.services.UsuarioService;
+import ar.task.scheduler.services.UserAdminArtifactService;
 
-public abstract class AuthArtifactForm<T extends AuthForm> implements Validator{
+public abstract class AuthArtifactFormValidator<T extends AuthForm> implements Validator{
 
-	//TODO Re veer porque no estoy aprovechando generics
+	
 		@Autowired
-		protected UsuarioService userService;
-		@Autowired
-		protected AdministradorService adminService;
+		protected UserAdminArtifactService service;
 		
-//		private Class<T> formClass;
-//		
-//		protected AuthArtifactForm(Class<T> formClass) {
-//			this.formClass = formClass;
-//		}
-//	
-//		@Override
-//		public boolean supports(Class<?> clazz) {
-//			return this.formClass.equals(clazz);
-//		}
 
-		protected void validateUserAndPassword(T form, Errors errors) {
+		
+		protected void validateEmail(T form, Errors errors) {
 			try {
 				UserArtifactValidator.emailValidator(form.getEmail());
 			} catch (QuantityCharactersException e) {
@@ -40,6 +28,10 @@ public abstract class AuthArtifactForm<T extends AuthForm> implements Validator{
 				errors.rejectValue("email", e.getMessage());
 			}
 
+			
+		}
+
+		protected void validatePassword(T form, Errors errors) {
 			try {
 				UserArtifactValidator.contraseniaValidator(form.getPassword());
 			} catch (QuantityCharactersException e) {
@@ -47,7 +39,6 @@ public abstract class AuthArtifactForm<T extends AuthForm> implements Validator{
 			} catch (UserPasswordException e) {
 				errors.rejectValue("password", e.getMessage());
 			}
-			
 		}
 	
 }

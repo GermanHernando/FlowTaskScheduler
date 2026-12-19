@@ -15,33 +15,33 @@
     <form class="login-form" th:object="${form}" th:action="@{/registro}" method="post">
      
       <label for="nombre" th:text="#{user.name}"></label>
-      <input id="nombre" th:field="*{nombre}" name="nombre" type="text"
-             placeholder="Nombre" autocomplete="given-name" required>
-             <div class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"
+      <input id="nombre" th:field="*{nombre}" type="text"
+             placeholder="Nombre" autocomplete="given-name" required
              th:minlength="${form.getNickNameMinLenght()}"
-             th:maxlength="${form.getNickNameMaxLenght()}"></div>
+             th:maxlength="${form.getNickNameMaxLenght()}">
+      <div class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
 
       <label for="apellido" th:text="#{user.surname}"></label>
-      <input id="apellido" th:field="*{apellido}" name="apellido" type="text"
-             placeholder="Apellido" autocomplete="family-name" required>
-             <div class="error" th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}"
+      <input id="apellido" th:field="*{apellido}" type="text"
+             placeholder="Apellido" autocomplete="family-name" required
 			 th:minlength="${form.getNickNameMinLenght()}"
-             th:maxlength="${form.getNickNameMaxLenght()}"></div>
+             th:maxlength="${form.getNickNameMaxLenght()}">
+      <div class="error" th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}"></div>
              
       <label for="email" th:text="#{user.email}"></label>
-      <input id="email" th:field="*{email}" name="email" type="email"
-             placeholder="nombre@equipo.com" autocomplete="email" required>
-             <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"
+      <input id="email" th:field="*{email}" type="email"
+             placeholder="nombre@equipo.com" autocomplete="email" required
              th:minlength="${form.getEmailMinLenght()}"
-             th:maxlength="${form.getEmailMaxLenght()}"></div>
+             th:maxlength="${form.getEmailMaxLenght()}">
+      <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
              
       <label for="contrasenia" th:text="#{user.password}"></label>
-      <input id="contrasenia" th:field="*{password}" name="contrasenia" type="password"
+      <input id="contrasenia" th:field="*{password}" type="password"
              placeholder="Ingresá una contraseña"
-             autocomplete="new-password" required>
-             <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"
+             autocomplete="new-password" required
              th:minlength="${form.getPasswordMinLenght()}"
-             th:maxlength="${form.getPasswordMaxLenght()}"></div>
+             th:maxlength="${form.getPasswordMaxLenght()}">
+      <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
 
       <button type="submit" th:text="#{login.register}"><span aria-hidden="true"></span></button>
     </form>

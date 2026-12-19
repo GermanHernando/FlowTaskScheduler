@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestor de Eventos y Tareas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app sidebar-open" id="app">
+<aside id="sidebar" aria-label="Panel de opciones">
+  <button class="btn menu-toggle" id="menuToggle" aria-controls="sidebarContent" aria-expanded="true" aria-label="Ocultar panel">☰</button>
+  <div id="sidebarContent">
+    <h1>Gestor de Eventos y Tareas</h1>
+    <div class="prog"><div class="ring" id="ring"><b id="pct">0%</b></div><p><strong id="pn"></strong><span id="ps"></span></p></div>
+    <section><h2>Próximas tareas</h2><div class="up" id="up"></div></section>
+    <section class="notif"><div><b>Recordatorios</b><small id="nstat"></small></div><button class="btn" id="nbtn">Activar</button></section>
+    <button class="btn" data-workspace="calendar" aria-current="page">Calendario</button>
+    <details class="acc" id="admin-acc">
+      <summary><span>Administración</span></summary>
+      <div class="accb admin-sidebar-options">
+        <button class="btn" id="new">Nueva tarea</button>
+        <button class="btn" data-admin-target="bulk">Asignación masiva</button>
+        <button class="btn" data-admin-target="templates">Plantillas</button>
+        <button class="btn" data-admin-target="summary">Resumen</button>
+        <button class="btn" data-admin-target="users">Usuarios</button>
+        <button class="btn" data-admin-target="categories">Categorías</button>
+        <button class="btn" data-admin-target="holidays">Feriados</button>
+      </div>
+    </details>
+  </div>
+</aside>
+<main>
+  <section id="calendarWorkspace">
+    <div class="top">
+      <h1 id="mt"></h1>
+      <nav class="month-nav" aria-label="Navegación del calendario">
+        <button class="btn" id="prev" aria-label="Mes anterior">‹</button>
+        <button class="btn" id="today">Hoy</button>
+        <button class="btn" id="next" aria-label="Mes siguiente">›</button>
+      </nav>
+      <button class="btn" id="view">Ver lista</button>
+    </div>
+    <details class="acc calendar-filters" id="acc">
+      <summary><span>Filtros de usuarios</span><small id="pcount"></small></summary>
+      <div class="accb"><div class="chips" id="chips"></div></div>
+    </details>
+    <div id="holiday-api-status" class="holiday-api-status" role="status" aria-live="polite"></div>
+    <div class="cal" id="cal"></div>
+  </section>
+  <section id="adminWorkspace" class="is-hidden">
+    <div id="admc" class="admin-page">
+      <div class="admin-views">
+        <section class="admin-view is-active" id="admin-view-summary" data-admin-view="summary">
+          <section class="admin-section">
+            <h4>Resumen de <span id="admin-month-name"></span></h4>
+            <div id="admin-summary" role="region" aria-label="Resumen mensual"></div>
+          </section>
+        </section>
+        <section class="admin-view" id="admin-view-users" data-admin-view="users">
+          <section class="admin-section" id="users-view">
+            <h4>Usuarios</h4>
+            <div class="user-tabs" role="group" aria-label="Administrar usuarios">
+              <button type="button" class="btn pri" data-people-mode="add" aria-pressed="true">Dar de alta usuarios</button>
+              <button type="button" class="btn" data-people-mode="edit" aria-pressed="false">Editar usuarios</button>
+            </div>
+            <section id="admin-user-add-view">
+              <form class="user-form" id="user-form">
+                <div class="user-form-row">
+                  <label>Nombre<input type="text" id="user-name" autocomplete="given-name" required></label>
+                  <label>Apellido<input type="text" id="user-surname" autocomplete="family-name" required></label>
+                </div>
+                <label>Correo electrónico<input type="email" id="user-email" autocomplete="email" required></label>
+                <label>Rol<select id="user-role" required><option value="Usuario">Usuario</option><option value="Administrador">Administrador</option></select></label>
+                <button class="btn pri" type="button" data-a="ap">Agregar usuario</button>
+                <p class="mut" id="admin-user-message"></p>
+              </form>
+            </section>
+            <section id="admin-user-edit-view" class="is-hidden">
+              <div id="admin-user-browser">
+                <form class="user-search" onsubmit="return false">
+                  <label>Buscar usuario<input type="search" id="user-search" placeholder="Nombre, correo o rol"></label>
+                </form>
+                <p class="mut" id="admin-user-count"></p>
+                <div id="admin-user-list"></div>
+                <div id="admin-user-pagination" class="user-pagination"></div>
+              </div>
+              <div id="user-edit-container"></div>
+              <p class="mut" id="admin-user-edit-status"></p>
+              <template id="user-edit-template">
+                <form class="user-form" id="user-edit-form">
+                  <input type="hidden" id="user-edit-id">
+                  <div class="user-form-row">
+                    <label>Nombre<input type="text" id="user-edit-name" autocomplete="given-name" required></label>
+                    <label>Apellido<input type="text" id="user-edit-surname" autocomplete="family-name" required></label>
+                  </div>
+                  <label>Correo electrónico<input type="email" id="user-edit-email" autocomplete="email" required></label>
+                  <label>Rol<select id="user-edit-role" required><option value="Usuario">Usuario</option><option value="Administrador">Administrador</option></select></label>
+                  <section class="user-password-reset" aria-labelledby="user-password-title">
+                    <h4 id="user-password-title">Blanquear contraseña</h4>
+                    <label class="user-password-checkbox"><input type="checkbox" class="ck" id="user-reset-password">Al guardar, deja la contraseña en null</label>
+                    <p>Marcá esta opción para blanquear la contraseña al guardar los cambios.</p>
+                  </section>
+                  <div class="acts">
+                    <button type="button" class="btn" data-user-cancel>Volver a resultados</button>
+                    <button class="btn pri" type="submit">Guardar cambios</button>
+                  </div>
+                  <p class="mut" id="user-edit-message"></p>
+                </form>
+              </template>
+            </section>
+          </section>
+        </section>
+        <section class="admin-view" id="admin-view-holidays" data-admin-view="holidays">
+          <section class="admin-section" id="holidays-view">
+            <h4>Feriados personalizados</h4>
+            <p class="mut holiday-source-note">Los feriados nacionales argentinos se cargan automáticamente para el año mostrado, incluidos los que aplican en Buenos Aires y CABA.</p>
+            <div class="admin-row">
+              <input type="date" id="hD">
+              <input id="hN" placeholder="Nombre del feriado">
+              <button class="btn" data-a="ah">Agregar</button>
+            </div>
+            <div id="admin-holiday-list"></div>
+          </section>
+        </section>
+        <section class="admin-view" id="admin-view-categories" data-admin-view="categories">
+          <section class="admin-section" id="categories-view">
+            <h4>Categorías</h4>
+            <form class="category-form" id="category-form">
+              <label for="category-name" class="is-hidden">Nombre de la categoría</label>
+              <input id="category-name" name="categoryName" placeholder="Nombre de la categoría" maxlength="40">
+              <label for="category-color" class="is-hidden">Color de la categoría</label>
+              <input id="category-color" name="categoryColor" type="color" value="#7c6cf0" aria-label="Color de la categoría">
+              <button type="button" class="btn pri" data-a="ac">Agregar categoría</button>
+            </form>
+            <p id="admin-category-message" class="mut" role="status" aria-live="polite"></p>
+            <div id="admin-category-list" aria-label="Listado de categorías"></div>
+          </section>
+        </section>
+        <section class="admin-view" id="admin-view-bulk" data-admin-view="bulk">
+          <section class="admin-section bulk-form" id="bulk-view">
+            <h4>Asignación masiva</h4>
+            <p class="bulk-description">Crea una tarea por cada día elegido dentro del rango.</p>
+            <div class="admin-row">
+              <input id="bT" placeholder="Tarea (ej: Coordinar reunión)">
+              <input type="time" id="bH" class="admin-time" aria-label="Hora">
+            </div>
+            <div class="admin-row">
+              <input type="date" id="bD1" aria-label="Desde">
+              <input type="date" id="bD2" aria-label="Hasta">
+            </div>
+            <label>Categoría<select id="bCategory"><option value="">Sin categoría</option></select></label>
+            <div id="admin-bulk-days" class="admin-choice-grid"></div>
+            <div id="admin-bulk-people" class="admin-choice-grid"></div>
+            <div id="bFix" class="admin-fixed-days is-hidden"></div>
+            <div class="admin-row">
+              <select id="bM" aria-label="Reparto">
+                <option value="rot">Rotar entre las personas elegidas</option>
+                <option value="all">Una tarea para cada persona</option>
+                <option value="fix">Días fijos por persona</option>
+                <option value="none">Sin asignar</option>
+              </select>
+              <select id="bN" aria-label="Recordatorio">
+                <option value="">Sin recordatorio</option>
+                <option value="0">A la hora</option>
+                <option value="10">10 min antes</option>
+                <option value="60">1 hora antes</option>
+                <option value="1440">1 día antes</option>
+              </select>
+            </div>
+            <label class="admin-choice admin-requires-completion"><input type="checkbox" class="ck" id="bRequiresCompletion" checked> Usuario debe marcar cuando complete la tarea</label>
+            <label class="admin-choice admin-skip-holidays"><input type="checkbox" class="ck" id="bF" checked> Omitir feriados</label>
+            <div class="admin-row">
+              <button class="btn pri" data-a="bk">Crear tareas</button>
+              <button class="btn" data-a="ub">Deshacer última carga</button>
+            </div>
+            <p id="aMsg" class="err"></p>
+          </section>
+        </section>
+        <section class="admin-view" id="admin-view-templates" data-admin-view="templates">
+          <section class="admin-section" id="templates-view">
+            <h4>Plantillas</h4>
+            <p class="mut template-description">Podés guardar una plantilla desde el formulario de tareas y reutilizarla desde esta vista.</p>
+            <div id="admin-template-list" aria-label="Listado de plantillas"></div>
+          </section>
+        </section>
+      </div>
+    </div>
+    <section id="taskWorkspace" class="is-hidden">
+      <div id="task-form-container">
+        <form id="f" class="task-form">
+          <h3 id="dt">Nueva tarea</h3>
+          <label>Tarea<input id="fT" required placeholder="Ej: Ir a oficina"></label>
+          <div class="task-form-row">
+            <label>Fecha<input type="date" id="fD" required></label>
+            <label>Hora<input type="time" id="fH"></label>
+          </div>
+          <div class="task-form-row">
+            <label>Responsable<select id="fP"></select></label>
+            <label>Repetir<select id="fR"><option value="">No se repite</option><option value="w">Cada semana</option><option value="m">Cada mes</option></select></label>
+          </div>
+          <label>Categoría<select id="fCategory"><option value="">Sin categoría</option></select></label>
+          <label>Recordatorio<select id="fN"><option value="">Sin recordatorio</option><option value="0">A la hora</option><option value="10">10 min antes</option><option value="60">1 hora antes</option><option value="1440">1 día antes</option></select></label>
+          <label class="task-completion-setting"><input type="checkbox" class="ck" id="fRequiresCompletion" checked> Usuario debe marcar cuando complete la tarea</label>
+          <label class="task-complete" id="completion-control"><input type="checkbox" class="ck" id="fC"> Marcar como completada</label>
+          <div class="acts">
+            <button type="button" class="btn dng" id="del">Eliminar</button>
+            <span class="sp"></span>
+          </div>
+          <div class="task-save-actions">
+            <button class="btn" id="save" value="ok">Guardar</button>
+            <button type="button" class="btn" id="saveTemplate">Guardar como plantilla</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <dialog id="cfm">
+      <div id="confirm-form-container" class="ab confirm-form">
+        <p id="cm" class="confirm-message"></p>
+        <div class="acts">
+          <button class="btn" id="cn">Cancelar</button>
+          <button class="btn pri" id="cy">Confirmar</button>
+        </div>
+      </div>
+    </dialog>
+  </section>
+</main>
+<button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar panel" tabindex="-1"></button>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script defer src="/js/core.js"></script>
+<script defer src="/js/render.js"></script>
+<script defer src="/js/dialogs.js"></script>
+<script defer src="/js/notifications.js"></script>
+<script defer src="/js/admin.js"></script>
+<script defer src="/js/events.js"></script>
+<script defer src="/js/script.js"></script>
+</body>
+</html>

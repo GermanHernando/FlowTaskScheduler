@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layouts/fragments/indexHeader}">
+
+<head>
+<title>Editar usuario</title>
+</head>
+
+<body>
+	<th:block layout:fragment="content">
+		<div class="app sidebar-open standalone-admin" id="app">
+
+			<th:block th:replace="~{layouts/fragments/sidebar :: sidebar}"></th:block>
+
+			<main class="admin-main">
+				<section class="admin-section users-edit-view"
+					id="admin-user-edit-view">
+					<header class="admin-page-header">
+						<div>
+							<span class="admin-eyebrow">Administración</span>
+							<h1>Editar usuario</h1>
+							<p class="mut">Actualice los datos de la cuenta seleccionada.</p>
+						</div>
+					</header>
+
+					<form class="user-form" id="user-edit-form" th:object="${form}"
+						th:action="@{/admin/user/save}" method="post">
+						<input type="hidden" name="id" th:field="*{id}">
+
+						<div class="user-form-row">
+							<label> <span th:text="#{user.name}"></span> <input
+								type="text" th:field="*{nombre}" autocomplete="given-name"
+								required>
+							</label> 
+							<label> <span th:text="#{user.surname}"></span> <input
+								type="text" th:field="*{apellido}" autocomplete="family-name"
+								required>
+							</label>
+						</div>
+
+						<label> <span th:text="#{user.email}"></span> <input
+							type="email" th:field="*{email}" autocomplete="email" required>
+						</label>
+
+						 <label> <span th:text="#{user.permiso}"></span> <input
+							type="text" th:field="*{permiso}" autocomplete="permiso" required>
+						</label>
+						
+
+
+
+						<div class="acts">
+							<a class="btn" th:href="@{/admin/user/list}">Cancelar</a>
+							<button class="btn pri" type="submit">Guardar cambios</button>
+						</div>
+					</form>
+				</section>
+			</main>
+
+		</div>
+	</th:block>
+</body>
+</html>

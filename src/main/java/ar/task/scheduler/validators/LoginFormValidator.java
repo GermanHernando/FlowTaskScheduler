@@ -25,7 +25,7 @@ public class LoginFormValidator extends AuthArtifactFormValidator<LoginForm>{
 		validatePassword(form, errors);
 		
 		try {
-			 UserArtifact existente = this.service.buscarUsuario(form.getEmail());
+			 UserArtifact existente = this.service.buscarUsuario(form.getEmail(),null);
 		        if (existente == null) {
 		            errors.rejectValue("email", "email.not.exists");
 		        }

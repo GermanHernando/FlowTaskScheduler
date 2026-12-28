@@ -33,9 +33,12 @@
   document.addEventListener('click', (event) => {
     const workspaceLink = event.target.closest('[data-workspace="calendar"]');
     if (workspaceLink) {
-      $('#adminWorkspace').classList.add('is-hidden');
-      $('#taskWorkspace').classList.add('is-hidden');
-      $('#calendarWorkspace').classList.remove('is-hidden');
+      const adminWorkspace = $('#adminWorkspace');
+      const taskWorkspace = $('#taskWorkspace');
+      const calendarWorkspace = $('#calendarWorkspace');
+      if (adminWorkspace) adminWorkspace.classList.add('is-hidden');
+      if (taskWorkspace) taskWorkspace.classList.add('is-hidden');
+      if (calendarWorkspace) calendarWorkspace.classList.remove('is-hidden');
       document.querySelectorAll('#admin-acc [data-admin-target],#admin-acc [data-workspace]').forEach((button) => button.removeAttribute('aria-current'));
       workspaceLink.setAttribute('aria-current', 'page');
       app.render();

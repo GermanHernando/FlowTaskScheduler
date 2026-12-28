@@ -7,6 +7,7 @@ import ar.task.scheduler.enums.Permiso;
 import ar.task.scheduler.exceptions.QuantityCharactersException;
 import ar.task.scheduler.exceptions.UserEmailException;
 import ar.task.scheduler.exceptions.UserPasswordException;
+import ar.task.scheduler.forms.UsuarioForm;
 import ar.task.scheduler.models.validators.UserArtifactValidator;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
@@ -102,7 +103,30 @@ public abstract class UserArtifact extends Persistible {
 	public String getApellido() {
 		return apellido;
 	}
+	
+	
+	public void copiarDatosAForm(UsuarioForm form) {
+		form.setId(this.getId()); 
+		form.setEmail(email);
+		form.setNombre(nombre);
+		form.setApellido(apellido);
+		form.setPermiso(permisos.get(0));
+	}
+	
+	
+	
+	public void actualizarDatosDesdeForm(UsuarioForm form) {
+		this.setEmail(form.getEmail());
+		this.setNombre(form.getNombre());
+		this.setApellido(form.getApellido());
+		this.permisos.clear();
+		this.permisos.add(form.getPermiso());
+	}
 
+//	public boolean tienePermiso(Permiso permiso) {
+//		return this.permisos.contains(permiso);
+//	}
+	
 //	protected List<Permiso> getPermisos() {
 //		return this.permisos;
 //	}

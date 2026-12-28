@@ -1,0 +1,23 @@
+<aside th:fragment="sidebar" id="sidebar" aria-label="Panel de opciones" xmlns:th="http://www.thymeleaf.org">
+  <button class="btn menu-toggle" id="menuToggle" aria-controls="sidebarContent" aria-expanded="true" aria-label="Ocultar panel">☰</button>
+  <div id="sidebarContent">
+    <h1>Gestor de Eventos y Tareas</h1>
+    <div class="prog"><div class="ring" id="ring"><b id="pct">0%</b></div><p><strong id="pn"></strong><span id="ps"></span></p></div>
+    <section><h2>Próximas tareas</h2><div class="up" id="up"></div></section>
+    <section class="notif"><div><b>Recordatorios</b><small id="nstat"></small></div><button class="btn" id="nbtn">Activar</button></section>
+    <a class="btn" th:href="@{/index}" data-workspace="calendar">Calendario</a>
+    <details class="acc" id="admin-acc" open>
+      <summary><span>Administración</span></summary>
+      <div class="accb admin-sidebar-options">
+        <a class="btn" th:href="@{/index}" id="new">Nueva tarea</a>
+        <a class="btn" th:href="@{/index}">Asignación masiva</a>
+        <a class="btn" th:href="@{/index}">Plantillas</a>
+        <a class="btn" th:href="@{/index}">Resumen</a>
+        <a class="btn" th:href="@{/admin/user/list}" aria-current="page">Usuarios</a>
+        <a class="btn" th:href="@{/index}">Categorías</a>
+        <a class="btn" th:href="@{/index}">Feriados</a>
+      </div>
+    </details>
+  </div>
+  <script th:src="@{/js/sidebar.js}" defer></script>
+</aside>

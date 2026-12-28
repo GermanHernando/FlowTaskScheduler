@@ -13,7 +13,7 @@ public class AdministradorServiceImp extends UserArtifactServiceImp<Administrado
 	
 	
 	public void guardarPlantilla(Administrador admin, Plantilla plantilla) {
-		Administrador ad = this.buscarPorEmail(admin.getEmail());
+		Administrador ad = this.obtener(admin.getEmail(),admin.getId());
 		if (ad == null) {
 			throw new AdminNotFoundException();
 		}
@@ -24,7 +24,7 @@ public class AdministradorServiceImp extends UserArtifactServiceImp<Administrado
 	
 
 	public void eliminarPlantilla(Administrador admin, Plantilla plantilla) {
-		Administrador ad = this.buscarPorEmail(admin.getEmail());
+		Administrador ad = this.obtener(admin.getEmail(),admin.getId());
 		if (ad == null) {
 			throw new AdminNotFoundException();
 		}
@@ -33,7 +33,7 @@ public class AdministradorServiceImp extends UserArtifactServiceImp<Administrado
 	}
 	
 	public void agregarTareaAUsuario(String adminEmail, String usuarioEmail, Tarea tarea) {
-		  Administrador ad = this.buscarPorEmail(adminEmail);
+		  Administrador ad = this.obtener(adminEmail,null);
 		    if (ad == null) {
 		        throw new AdminNotFoundException();
 		    }
@@ -43,7 +43,7 @@ public class AdministradorServiceImp extends UserArtifactServiceImp<Administrado
 	}
 
 	public void eliminarTareaAUsuario(String adminEmail, String usuarioEmail, Tarea tarea) {
-		  Administrador ad = this.buscarPorEmail(adminEmail);
+		  Administrador ad = this.obtener(adminEmail,null);
 		    if (ad == null) {
 		        throw new AdminNotFoundException();
 		    }

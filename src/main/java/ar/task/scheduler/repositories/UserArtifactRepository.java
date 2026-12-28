@@ -10,7 +10,7 @@ import ar.task.scheduler.models.UserArtifact;
 public interface UserArtifactRepository <T extends UserArtifact> extends BaseRepository<T>{
 
 	public T findByEmail (String email);
-	public List<T> findAllByEmail (String email);
+	public List<T>findByEmailAndIdNot (String email, Long id);
 	
 	
 }

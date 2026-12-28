@@ -12,14 +12,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.InitBinder;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import ar.task.scheduler.controllers.BaseController;
 import ar.task.scheduler.forms.UsuarioForm;
 import ar.task.scheduler.models.UserArtifact;
-import ar.task.scheduler.models.Usuario;
 import ar.task.scheduler.services.UserAdminArtifactService;
-import ar.task.scheduler.services.UsuarioService;
 import ar.task.scheduler.validators.UsuarioFormValidator;
 
 @Controller
@@ -29,15 +27,13 @@ public class UsuarioAdminController extends BaseController{
 	private static final String EDIT_USERS_URL = "/admin/user/edit";
 	private static final String SAVE_USERS_URL = "/admin/user/save";
 	
-	private static final String LIST_EDIT_USERS_VIEW = "/admin/users/formUsersList";
-	private static final String FORM_ADD_USERS_VIEW = "/admin/users/formUsersAdd";
+	private static final String LIST_USERS_VIEW = "/admin/users/formUsersList";
+	private static final String EDIT_USERS_VIEW = "/admin/users/formUsersEdit";
+	private static final String SAVE_USERS_VIEW = "/admin/users/formUsersAdd";
 	
 	
 	@Autowired
 	private UserAdminArtifactService artifactUserService;
-	
-	@Autowired
-	private UsuarioService userService; 
 	
 	@Autowired
 	private UsuarioFormValidator validator;
@@ -49,32 +45,41 @@ public class UsuarioAdminController extends BaseController{
 	
 	
 	@GetMapping(value = LIST_USERS_URL)
-	public String initUsersList(Model model) {
+	public String initList(Model model) {
 		List<UserArtifact> users = this.artifactUserService.listAll();
 		model.addAttribute(LIST_ATRIBUTTE,users);
-		return LIST_EDIT_USERS_VIEW;
+		return LIST_USERS_VIEW;
 	}
 	
-	@PutMapping(value = EDIT_USERS_URL)
-	public String editUser(Model model) {
-		model.addAttribute(FORM_ATRIBUTTE, new UsuarioForm());
-		
-		return LIST_EDIT_USERS_VIEW;
+	@GetMapping(value = EDIT_USERS_URL)
+	public String edit(Model model, @RequestParam(name = ID_PARAMETER, defaultValue = "-1")Long id) {
+		UsuarioForm form = this.artifactUserService.prepareEntity(id);
+		model.addAttribute(FORM_ATRIBUTTE, form);	
+		return EDIT_USERS_VIEW;
 	}
+	
+	
 	
 	@PostMapping(value = SAVE_USERS_URL )
-	public String addUser(@Validated @ModelAttribute(FORM_ATRIBUTTE) UsuarioForm form, BindingResult results) {
-		String url = LIST_USERS_URL ;
+	public String save(@Validated @ModelAttribute(FORM_ATRIBUTTE) UsuarioForm form, BindingResult results) {
+
 		if(results.hasErrors()) {
-			url = FORM_ADD_USERS_VIEW;
-		}else {//TODO Dependiendo del form.rol guarda como user o admin (hacer en clase UserAdminArtifactService)
-			this.userService.guardar(new Usuario(form.getEmail(),form.getPassword(),form.getNombre(),form.getApellido()));
+			return form.esCreacion()?SAVE_USERS_VIEW:EDIT_USERS_VIEW;
+		}else {
+			if(form.esCreacion()) {
+				this.artifactUserService.save(form.getEmail(),form.getPassword(),form.getNombre(),form.getApellido(),form.getPermiso());
+			}else {
+				this.artifactUserService.actualizar(form);
+			}
 		}
-		
-		return url;
+		return redirect(LIST_USERS_URL);
 	}
 	
+	
+	
+	
 
+	
 	
 	
 	

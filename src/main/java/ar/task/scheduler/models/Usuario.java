@@ -88,7 +88,7 @@ public class Usuario extends UserArtifact {
 		}
 		this.administradores.remove(admin);
 	}
-	
+
 
 
 

@@ -18,6 +18,7 @@ public abstract class Persistible {
 		return id;
 	}
 	
+	
 	public boolean mismoId(Long id) {
 		return this.id==id;
 	}

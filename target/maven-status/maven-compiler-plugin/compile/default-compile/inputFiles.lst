@@ -21,6 +21,8 @@ C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\exceptions\
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\forms\AuthForm.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\forms\LoginForm.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\forms\RegistracionForm.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\forms\UserArtifactForm.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\forms\UsuarioForm.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\helpers\validators\QuantityCharacterValidator.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\models\Administrador.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\models\Categoria.java
@@ -54,10 +56,14 @@ C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\Pl
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\PlantillaServiceImp.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\TareaService.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\TareaServiceImp.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\UserAdminArtifactService.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\UserAdminArtifactServiceImp.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\UserArtifactService.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\UserArtifactServiceImp.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\UsuarioService.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\services\UsuarioServiceImp.java
-C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\validators\AuthArtifactForm.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\validators\AuthArtifactFormValidator.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\validators\LoginFormValidator.java
 C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\validators\RegistroFormsValidator.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\validators\UserArtifactFormValidator.java
+C:\eclipse - workspace\taskscheduler\src\main\java\ar\task\scheduler\validators\UsuarioFormValidator.java

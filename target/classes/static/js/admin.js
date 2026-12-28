@@ -95,24 +95,8 @@
           '#admin-summary',
           '#admin-month-name',
           '#admin-template-list',
-          '#admin-view-users',
           '#admin-view-holidays',
           '#admin-view-bulk',
-          '#admin-user-add-view',
-          '#user-form',
-          '#user-name',
-          '#user-surname',
-          '#user-email',
-          '#user-role',
-          '#admin-user-message',
-          '#admin-user-edit-view',
-          '#admin-user-browser',
-          '#admin-user-list',
-          '#user-search',
-          '#admin-user-pagination',
-          '#user-edit-container',
-          '#user-edit-template',
-          '#admin-user-edit-status',
           '#admin-holiday-list',
           '#admin-bulk-days',
           '#admin-bulk-people',
@@ -166,6 +150,9 @@
   app.refreshAdmin = renderAdmin;
 
   document.querySelectorAll('#admin-acc [data-admin-target]').forEach((button) => {
+    if (button.dataset.adminTarget === 'users') {
+      return;
+    }
     button.addEventListener('click', () => {
       showAdminView(button.dataset.adminTarget);
       renderAdmin().catch((error) => {

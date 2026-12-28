@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,28 +9,7 @@
 </head>
 <body>
 <div class="app sidebar-open" id="app">
-<aside id="sidebar" aria-label="Panel de opciones">
-  <button class="btn menu-toggle" id="menuToggle" aria-controls="sidebarContent" aria-expanded="true" aria-label="Ocultar panel">☰</button>
-  <div id="sidebarContent">
-    <h1>Gestor de Eventos y Tareas</h1>
-    <div class="prog"><div class="ring" id="ring"><b id="pct">0%</b></div><p><strong id="pn"></strong><span id="ps"></span></p></div>
-    <section><h2>Próximas tareas</h2><div class="up" id="up"></div></section>
-    <section class="notif"><div><b>Recordatorios</b><small id="nstat"></small></div><button class="btn" id="nbtn">Activar</button></section>
-    <button class="btn" data-workspace="calendar" aria-current="page">Calendario</button>
-    <details class="acc" id="admin-acc">
-      <summary><span>Administración</span></summary>
-      <div class="accb admin-sidebar-options">
-        <button class="btn" id="new">Nueva tarea</button>
-        <button class="btn" data-admin-target="bulk">Asignación masiva</button>
-        <button class="btn" data-admin-target="templates">Plantillas</button>
-        <button class="btn" data-admin-target="summary">Resumen</button>
-        <button class="btn" data-admin-target="users">Usuarios</button>
-        <button class="btn" data-admin-target="categories">Categorías</button>
-        <button class="btn" data-admin-target="holidays">Feriados</button>
-      </div>
-    </details>
-  </div>
-</aside>
+<aside th:replace="~{layouts/fragments/sidebar :: sidebar}"></aside>
 <main>
   <section id="calendarWorkspace">
     <div class="top">
@@ -56,60 +35,6 @@
           <section class="admin-section">
             <h4>Resumen de <span id="admin-month-name"></span></h4>
             <div id="admin-summary" role="region" aria-label="Resumen mensual"></div>
-          </section>
-        </section>
-        <section class="admin-view" id="admin-view-users" data-admin-view="users">
-          <section class="admin-section" id="users-view">
-            <h4>Usuarios</h4>
-            <div class="user-tabs" role="group" aria-label="Administrar usuarios">
-              <button type="button" class="btn pri" data-people-mode="add" aria-pressed="true">Dar de alta usuarios</button>
-              <button type="button" class="btn" data-people-mode="edit" aria-pressed="false">Editar usuarios</button>
-            </div>
-            <section id="admin-user-add-view">
-              <form class="user-form" id="user-form">
-                <div class="user-form-row">
-                  <label>Nombre<input type="text" id="user-name" autocomplete="given-name" required></label>
-                  <label>Apellido<input type="text" id="user-surname" autocomplete="family-name" required></label>
-                </div>
-                <label>Correo electrónico<input type="email" id="user-email" autocomplete="email" required></label>
-                <label>Rol<select id="user-role" required><option value="Usuario">Usuario</option><option value="Administrador">Administrador</option></select></label>
-                <button class="btn pri" type="button" data-a="ap">Agregar usuario</button>
-                <p class="mut" id="admin-user-message"></p>
-              </form>
-            </section>
-            <section id="admin-user-edit-view" class="is-hidden">
-              <div id="admin-user-browser">
-                <form class="user-search" onsubmit="return false">
-                  <label>Buscar usuario<input type="search" id="user-search" placeholder="Nombre, correo o rol"></label>
-                </form>
-                <p class="mut" id="admin-user-count"></p>
-                <div id="admin-user-list"></div>
-                <div id="admin-user-pagination" class="user-pagination"></div>
-              </div>
-              <div id="user-edit-container"></div>
-              <p class="mut" id="admin-user-edit-status"></p>
-              <template id="user-edit-template">
-                <form class="user-form" id="user-edit-form">
-                  <input type="hidden" id="user-edit-id">
-                  <div class="user-form-row">
-                    <label>Nombre<input type="text" id="user-edit-name" autocomplete="given-name" required></label>
-                    <label>Apellido<input type="text" id="user-edit-surname" autocomplete="family-name" required></label>
-                  </div>
-                  <label>Correo electrónico<input type="email" id="user-edit-email" autocomplete="email" required></label>
-                  <label>Rol<select id="user-edit-role" required><option value="Usuario">Usuario</option><option value="Administrador">Administrador</option></select></label>
-                  <section class="user-password-reset" aria-labelledby="user-password-title">
-                    <h4 id="user-password-title">Blanquear contraseña</h4>
-                    <label class="user-password-checkbox"><input type="checkbox" class="ck" id="user-reset-password">Al guardar, deja la contraseña en null</label>
-                    <p>Marcá esta opción para blanquear la contraseña al guardar los cambios.</p>
-                  </section>
-                  <div class="acts">
-                    <button type="button" class="btn" data-user-cancel>Volver a resultados</button>
-                    <button class="btn pri" type="submit">Guardar cambios</button>
-                  </div>
-                  <p class="mut" id="user-edit-message"></p>
-                </form>
-              </template>
-            </section>
           </section>
         </section>
         <section class="admin-view" id="admin-view-holidays" data-admin-view="holidays">
